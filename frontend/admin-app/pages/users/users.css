@@ -1,0 +1,289 @@
+/* ====== CẤU HÌNH SCROLL NỘI BỘ (QUAN TRỌNG) ====== */
+
+/* 1. Khóa chiều cao của toàn trang web bằng đúng màn hình */
+html,
+body {
+  height: 100vh;
+  overflow: hidden; /* Ẩn thanh cuộn của trình duyệt */
+  margin: 0;
+}
+
+/* 2. Layout cha cũng full màn hình */
+.layout-container {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+}
+
+/* 3. Sidebar cố định, không cuộn theo nội dung */
+.sidebar {
+  width: 260px;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--border-color);
+  flex-shrink: 0; /* Không bị co lại */
+  z-index: 20;
+  background-color: var(--bg-sidebar, #f4f7fe);
+}
+
+/* 4. Khung bên phải (Chứa Header + Content) */
+.main-content {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column; /* Xếp dọc: Header trên, Content dưới */
+  height: 100vh;
+  background-color: var(--bg-body);
+  overflow: hidden; /* Chặn scroll ở lớp này */
+}
+
+/* 5. Header cố định ở trên cùng */
+#header-placeholder {
+  flex-shrink: 0; /* Giữ nguyên kích thước header, không bị co */
+  z-index: 10;
+  background-color: var(--bg-body); /* Đảm bảo nền không trong suốt */
+}
+
+/* 6. KHU VỰC CUỘN (Vùng bạn khoanh đỏ) */
+.content-area {
+  flex-grow: 1; /* Chiếm toàn bộ khoảng trống còn lại bên dưới header */
+  overflow-y: auto; /* CHỈ HIỆN THANH CUỘN Ở ĐÂY */
+  padding: 0 30px 30px 30px;
+
+  /* Tùy chỉnh thanh cuộn cho đẹp (Chrome/Safari/Edge) */
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+/* Style thanh cuộn (Webkit) */
+.content-area::-webkit-scrollbar {
+  width: 8px;
+}
+.content-area::-webkit-scrollbar-track {
+  background: transparent;
+}
+.content-area::-webkit-scrollbar-thumb {
+  background-color: #cbd5e1;
+  border-radius: 20px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+.content-area::-webkit-scrollbar-thumb:hover {
+  background-color: #94a3b8;
+}
+
+/* ====== CÁC STYLE CŨ (GIỮ NGUYÊN) ====== */
+:root {
+  --bg-body: #f4f7fe;
+  --bg-card: #ffffff;
+  --text-main: #333333;
+  --text-light: #a0aec0;
+  --primary-blue: #2b5ce7;
+  --border-color: #e2e8f0;
+  --radius-card: 20px;
+  --radius-btn: 12px;
+  --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.03);
+}
+
+.page-container {
+  background-color: var(--bg-card);
+  padding: 25px;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-soft);
+  /* Bỏ min-height cũ để tránh lỗi scroll kép, 
+               nội dung dài sẽ tự đẩy scroll của .content-area */
+  margin-bottom: 20px;
+  border: 1px solid var(--border-color);
+}
+
+.page-container > h2 {
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+/* Toolbar */
+.admin-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 20px;
+  padding: 15px 20px;
+  border-radius: 16px;
+  background: #f8f9fa;
+  box-shadow: none;
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+}
+
+.filter-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.admin-toolbar input,
+.admin-toolbar select {
+  padding: 10px 15px;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  background: #ffffff;
+  color: var(--text-main);
+  font-size: 0.9rem;
+  outline: none;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.02);
+  transition: all 0.2s;
+}
+
+.admin-toolbar input:focus,
+.admin-toolbar select:focus {
+  border-color: var(--primary-blue);
+  box-shadow: 0 0 0 3px rgba(43, 92, 231, 0.1);
+}
+
+#searchButton {
+  padding: 10px 20px;
+  border-radius: 10px;
+  background: var(--primary-blue);
+  color: white;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(43, 92, 231, 0.3);
+}
+#searchButton:hover {
+  background: #1a45c0;
+}
+
+/* Actions */
+.action-buttons {
+  display: flex;
+  gap: 10px;
+}
+.btn-action {
+  padding: 8px 16px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s;
+}
+.btn-view {
+  background: #e0e7ff;
+  color: #4338ca;
+}
+.btn-view:hover {
+  background: #c7d2fe;
+}
+.btn-upgrade {
+  background: #dcfce7;
+  color: #166534;
+}
+.btn-downgrade {
+  background: #ffedd5;
+  color: #9a3412;
+}
+.btn-ban {
+  background: #fee2e2;
+  color: #991b1b;
+}
+.btn-ban:hover {
+  background: #fecaca;
+}
+.btn-action:disabled {
+  background: #f1f5f9;
+  color: #94a3b8;
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+/* Table */
+#user-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-top: 10px;
+  font-size: 0.95rem;
+}
+#user-table thead th {
+  background: #f8f9fa;
+  color: #64748b;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.5px;
+  padding: 15px;
+  border-bottom: 2px solid #f1f5f9;
+  text-align: left;
+  position: sticky;
+  top: 0;
+  z-index: 5; /* Sticky header của bảng */
+}
+#user-table tbody tr {
+  background: #ffffff;
+  transition: all 0.2s;
+}
+#user-table tbody td {
+  padding: 15px;
+  border-bottom: 1px solid #f1f5f9;
+  color: var(--text-main);
+}
+#user-table tbody tr:hover {
+  background-color: #f8faff;
+}
+#user-table-body tr.selected-row {
+  background-color: #eff6ff !important;
+  border-left: 4px solid var(--primary-blue);
+}
+
+/* Pagination */
+.pagination {
+  margin-top: 30px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+}
+.pagination button {
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background: white;
+  color: var(--text-main);
+  cursor: pointer;
+  font-size: 0.9rem;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  transition: 0.2s;
+}
+.pagination button:hover:not(:disabled) {
+  border-color: var(--primary-blue);
+  color: var(--primary-blue);
+}
+.pagination button:disabled {
+  background: #f1f5f9;
+  color: #cbd5e1;
+  cursor: default;
+  box-shadow: none;
+}
+#pageInfo {
+  font-weight: 600;
+  color: #64748b;
+}
+
+@media (max-width: 768px) {
+  .admin-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .content-area {
+    padding: 0 15px 15px 15px;
+  }
+}

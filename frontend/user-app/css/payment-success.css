@@ -1,0 +1,213 @@
+:root {
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --success: #16a34a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  color: #0f172a;
+  background: white;
+}
+
+.wrapper {
+  position: relative;
+  max-width: 480px;
+  width: 100%;
+}
+
+.blur-circle {
+  position: absolute;
+  inset: -80px;
+  pointer-events: none;
+  filter: blur(40px);
+  opacity: 0.7;
+  z-index: 0;
+
+}
+
+.card {
+  position: relative;
+  z-index: 1;
+  background: linear-gradient(145deg, #ffffffdd, #f1f5f9ee);
+  border-radius: 20px;
+  padding: 32px 28px 26px;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.45),
+    0 0 0 1px rgba(148, 163, 184, 0.3);
+  text-align: center;
+  animation: slideUp 0.5s ease-out;
+  backdrop-filter: blur(18px);
+}
+
+.icon-ring {
+  width: 84px;
+  height: 84px;
+  border-radius: 999px;
+  margin: 0 auto 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: conic-gradient(from 180deg, #22c55e, #22c55e, #38bdf8, #4f46e5);
+  padding: 3px;
+}
+
+.icon-circle {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: #f0fdf4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--success);
+  font-size: 40px;
+}
+
+h1 {
+  margin: 4px 0 8px;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #020617;
+}
+
+.subtitle {
+  font-size: 0.96rem;
+  color: #6b7280;
+  margin-bottom: 20px;
+}
+
+.course-box {
+  border-radius: 14px;
+  padding: 14px 16px;
+  background: #eff6ff;
+  text-align: left;
+  margin-bottom: 18px;
+}
+
+.course-title {
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: #1e293b;
+  margin-bottom: 4px;
+}
+
+.course-meta {
+  font-size: 0.8rem;
+  color: #64748b;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.course-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.order-info {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 22px;
+  font-size: 0.82rem;
+  color: #6b7280;
+}
+
+.order-info span {
+  display: block;
+}
+
+.order-label {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #9ca3af;
+}
+
+.order-value {
+  font-weight: 600;
+  color: #111827;
+  margin-top: 2px;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.btn {
+  border: none;
+  cursor: pointer;
+  /* bo góc vừa phải, không tròn quá */
+  border-radius: 12px;
+  padding: 11px 20px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.18s ease;
+  width: 100%;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: #ffffff;
+  box-shadow: 0 10px 20px rgba(37, 99, 235, 0.35);
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 28px rgba(37, 99, 235, 0.45);
+}
+
+.btn-secondary {
+  background: #e5e7eb;
+  color: #111827;
+}
+
+.btn-secondary:hover {
+  background: #d1d5db;
+}
+
+.note {
+  margin-top: 12px;
+  font-size: 0.8rem;
+  color: #9ca3af;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(16px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 480px) {
+  .card {
+    padding: 26px 20px 20px;
+  }
+  .order-info {
+    flex-direction: column;
+  }
+}

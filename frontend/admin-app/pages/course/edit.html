@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sửa Khóa học - Codelin Admin</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="create.css">
+    <link rel="stylesheet" href="edit.css">
+
+    <script src="../../assets/js/config.js"></script>
+    <script src="../../assets/js/main.js"></script>
+    <script>authGuard();</script>
+</head>
+
+<body>
+
+    <div class="layout-container">
+        <div id="sidebar-placeholder"></div>
+
+        <div class="main-content">
+            <div id="header-placeholder"></div>
+
+            <main class="content-area">
+                <div class="page-container">
+                    
+                    <div class="detail-header">
+                        <button type="button" class="btn-back" id="backToCoursesBtn">
+                            <i class="fas fa-arrow-left"></i> Quay lại Danh sách
+                        </button>
+                        <h2>Sửa: <span id="course-title-header" style="color:#4f46e5">Đang tải...</span></h2>
+                    </div>
+
+                    <div class="create-section">
+                        <h3 style="margin-bottom: 20px; border-bottom: 1px solid #eee; padding-bottom: 10px;">Thông tin chung</h3>
+                        <form id="courseEditForm">
+                            <div class="form-grid">
+                                <div class="form-column">
+                                    <div class="form-group">
+                                        <label for="course-title">Tiêu đề Khóa học <span class="req">*</span></label>
+                                        <input type="text" id="course-title" required>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="course-slug">Slug</label>
+                                        <input type="text" id="course-slug" disabled style="background-color: #f8f9fa; color:#666">
+                                    </div>
+
+                                    <div class="row-group">
+                                        <div class="form-group half">
+                                            <label for="course-price">Giá gốc (VNĐ)</label>
+                                            <input type="number" id="course-price" value="0" min="0" required>
+                                        </div>
+                                        <div class="form-group half">
+                                            <label for="course-discount-price">Giá khuyến mãi (VNĐ)</label>
+                                            <input type="number" id="course-discount-price" value="0" min="0">
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="course-status">Trạng thái</label>
+                                        <select id="course-status" style="width:100%; padding:10px; border:1px solid #ddd; border-radius:5px;">
+                                            <option value="DRAFT">Bản nháp</option>
+                                            <option value="PUBLISHED">Đã xuất bản (Công khai)</option>
+                                            <option value="ARCHIVED">Lưu trữ (Ẩn)</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="course-thumbnail">Ảnh bìa (Thay đổi)</label>
+                                        <div class="file-upload-wrapper">
+                                            <input type="file" id="course-thumbnail" accept="image/png, image/jpeg, image/jpg">
+                                            <span class="file-custom">Chọn ảnh mới...</span>
+                                        </div>
+                                        <img id="thumbnail-preview" src="" alt="Preview" 
+                                             style="display: none; width: 100%; margin-top: 10px; border-radius: 5px; border: 1px solid #ddd; max-height: 200px; object-fit: cover;">
+                                    </div>
+                                </div>
+
+                                <div class="form-column">
+                                    <div class="form-group full-height">
+                                        <label>Danh mục</label>
+                                        <div class="category-wrapper">
+                                            <div class="cat-search-box">
+                                                <i class="fas fa-search"></i>
+                                                <input type="text" id="categorySearchInput" placeholder="Lọc danh mục...">
+                                            </div>
+                                            <div id="category-checkbox-list" class="category-list-box">
+                                                <p style="padding:10px; color:#888">Đang tải...</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group full-width">
+                                    <label for="course-description">Mô tả chi tiết</label>
+                                    <textarea id="course-description" rows="5"></textarea>
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <div id="course-edit-message"></div>
+                                <button type="submit" class="btn-save">
+                                    <i class="fas fa-save"></i> Lưu thay đổi
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="create-section" style="margin-top: 30px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 15px; border-bottom: 1px solid #eee; padding-bottom: 10px;">
+                            <h3>Nội dung khóa học</h3>
+                            <button id="addChapterBtn" class="btn-action" style="background:#0d6efd; color:white; padding:8px 15px; border-radius:5px; border:none;">
+                                <i class="fas fa-plus"></i> Thêm Chương
+                            </button>
+                        </div>
+                        
+                        <div id="curriculum-container">
+                            <div class="chapter-loading">Đang tải nội dung...</div>
+                        </div>
+                    </div>
+
+                    <div class="create-section" style="margin-top: 30px; border: 1px solid #fca5a5; background: #fef2f2;">
+                        <h3 style="color: #dc2626;">Vùng nguy hiểm</h3>
+                        <p>Hành động xóa khóa học không thể hoàn tác. Toàn bộ bài học và dữ liệu học viên liên quan sẽ bị mất.</p>
+                        <button id="deleteCourseBtn" style="background: #dc2626; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; margin-top: 10px;">
+                            <i class="fas fa-trash"></i> Xóa Khóa học này
+                        </button>
+                    </div>
+
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <div id="lessonEditModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header" style="display:flex; justify-content:space-between; margin-bottom:20px;">
+                <h3>Thêm Bài học mới</h3>
+                <button id="modalCloseBtn" style="background:none; border:none; font-size:24px; cursor:pointer;">&times;</button>
+            </div>
+            <form id="lessonEditForm">
+                <input type="hidden" id="lesson-chapter-id">
+                
+                <div class="form-group">
+                    <label>Tiêu đề bài học <span class="req">*</span></label>
+                    <input type="text" id="lesson-edit-title" required style="width:100%; padding:10px; border:1px solid #ddd; border-radius:5px;">
+                </div>
+                
+                <div class="form-group">
+                    <label>Link Video (YouTube)</label>
+                    <input type="text" id="lesson-edit-video" placeholder="https://youtu.be/..." style="width:100%; padding:10px; border:1px solid #ddd; border-radius:5px;">
+                </div>
+
+                <div class="form-group">
+                    <label>Nội dung (Text)</label>
+                    <textarea id="lesson-edit-content" rows="3" style="width:100%; padding:10px; border:1px solid #ddd; border-radius:5px;"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Thời lượng (giây)</label>
+                    <input type="number" id="lesson-edit-duration" value="0" style="width:100%; padding:10px; border:1px solid #ddd; border-radius:5px;">
+                </div>
+
+                <div class="form-group" style="display:flex; align-items:center; gap:10px; margin-top: 10px;">
+                    <input type="checkbox" id="lesson-edit-preview" style="transform: scale(1.2);">
+                    <label for="lesson-edit-preview" style="margin:0; cursor:pointer;">Cho phép xem thử (Preview)</label>
+                </div>
+
+                <div style="text-align:right; margin-top:20px;">
+                    <div id="lesson-edit-message" style="margin-bottom:10px;"></div>
+                    <button type="submit" style="background:#0d6efd; color:white; border:none; padding:10px 20px; border-radius:5px; cursor:pointer;">Lưu Bài học</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="edit.js"></script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tất cả khóa học | CodeLin</title>
+
+    <!-- Fonts & Icons -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- Style -->
+    <link rel="stylesheet" href="../css/header.css" />
+    <!-- Load style cho Header -->
+    <link rel="stylesheet" href="../css/TrangChu.css" />
+    <!-- Load base style -->
+    <link rel="stylesheet" href="../css/AllCourses.css" />
+    <!-- Style riêng trang này -->
+    <link rel="stylesheet" href="../css/footer.css" />
+    <!-- Load style Footer -->
+  </head>
+  <body>
+    <!-- HEADER (Load từ common.js) -->
+    <div id="header-placeholder"></div>
+
+    <!-- PAGE BANNER -->
+    <section class="page-banner">
+      <div class="container">
+        <h1>Khám phá tất cả khóa học</h1>
+        <p>Hơn 200+ khóa học từ cơ bản đến nâng cao đang chờ bạn.</p>
+      </div>
+    </section>
+
+    <!-- MAIN CONTENT -->
+    <main class="container listing-layout">
+      <!-- SIDEBAR FILTER -->
+      <aside class="filters-sidebar">
+        <div class="filter-header">
+          <h3><i class="fas fa-filter"></i> Bộ lọc</h3>
+          <button id="clearFilterBtn">Xóa lọc</button>
+        </div>
+
+        <!-- Search in Filter -->
+        <div class="filter-group">
+          <div class="filter-search">
+            <input
+              type="text"
+              id="filterSearchInput"
+              placeholder="Tìm tên khóa học..."
+            />
+            <i class="fas fa-search"></i>
+          </div>
+        </div>
+
+        <!-- Categories -->
+        <div class="filter-group">
+          <h4>Danh mục</h4>
+
+          <!-- Ô tìm kiếm danh mục nhỏ -->
+          <div class="cat-search-box">
+            <input
+              type="text"
+              id="catFilterInput"
+              placeholder="Lọc nhanh danh mục..."
+            />
+            <i class="fas fa-search"></i>
+          </div>
+
+          <div class="checkbox-list" id="categoryFilterList">
+            <!-- Render JS -->
+            <div class="skeleton-text"></div>
+            <div class="skeleton-text"></div>
+            <div class="skeleton-text"></div>
+          </div>
+        </div>
+
+        <!-- Price -->
+        <div class="filter-group">
+          <h4>Mức giá</h4>
+          <div class="checkbox-list">
+            <label class="custom-checkbox">
+              <input type="checkbox" name="price" value="free" />
+              <span class="checkmark"></span>
+              <span>Miễn phí</span>
+            </label>
+            <label class="custom-checkbox">
+              <input type="checkbox" name="price" value="paid" />
+              <span class="checkmark"></span>
+              <span>Trả phí</span>
+            </label>
+          </div>
+        </div>
+      </aside>
+
+      <!-- COURSES GRID -->
+      <div class="courses-content">
+        <!-- Sort & Count -->
+        <div class="content-top-bar">
+          <div class="results-count">
+            Tìm thấy <strong id="totalResults">0</strong> khóa học
+          </div>
+          <div class="sort-box">
+            <span>Sắp xếp:</span>
+            <select id="sortSelect">
+              <option value="newest">Mới nhất</option>
+              <option value="oldest">Cũ nhất</option>
+              <option value="price-asc">Giá thấp đến cao</option>
+              <option value="price-desc">Giá cao đến thấp</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- List -->
+        <div class="courses-grid" id="allCoursesList">
+          <!-- Render JS -->
+          <div class="course-skeleton"></div>
+          <div class="course-skeleton"></div>
+          <div class="course-skeleton"></div>
+          <div class="course-skeleton"></div>
+        </div>
+
+        <!-- Pagination (Ẩn tạm thời, chờ backend hỗ trợ phân trang) -->
+        <div class="pagination" id="pagination" style="display: none">
+          <button class="page-btn prev">
+            <i class="fas fa-chevron-left"></i>
+          </button>
+          <button class="page-btn active">1</button>
+          <button class="page-btn">2</button>
+          <button class="page-btn">3</button>
+          <button class="page-btn next">
+            <i class="fas fa-chevron-right"></i>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- FOOTER (Load từ common.js) -->
+    <footer id="footer-placeholder"></footer>
+
+    <!-- SCRIPTS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sockjs-client/1.6.1/sockjs.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/stomp.js/2.3.3/stomp.min.js"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/common.js"></script>
+    <script src="../js/AllCourses.js"></script>
+  </body>
+</html>

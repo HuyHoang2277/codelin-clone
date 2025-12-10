@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | CodeLin Admin</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+  <div class="layout-container">
+    <div id="sidebar-placeholder"></div>
+
+    <div class="main-content">
+      <div id="header-placeholder"></div>
+
+      <main class="content-area">
+        
+        <div class="dashboard-header">
+          <div class="header-welcome">
+            <h1>Tổng Quan Hệ Thống</h1>
+            <p>Chào mừng trở lại! Dưới đây là báo cáo hôm nay.</p>
+          </div>
+          <div class="date-filter">
+             <span id="current-date">...</span>
+             <i class="far fa-calendar"></i>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card card-blue">
+            <div class="card-inner">
+                <div class="stat-text">
+                    <p class="label">Người dùng mới</p>
+                    <h2 id="stat-users">0</h2>
+                    <div class="trend-badge positive">
+                        <i class="fas fa-arrow-up"></i> Tăng trưởng
+                    </div>
+                </div>
+                <div class="stat-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+            </div>
+          </div>
+
+          <div class="stat-card card-purple">
+            <div class="card-inner">
+                <div class="stat-text">
+                    <p class="label">Khóa học</p>
+                    <h2 id="stat-courses">0</h2>
+                    <div class="trend-badge neutral">
+                        <i class="fas fa-minus"></i> Ổn định
+                    </div>
+                </div>
+                <div class="stat-icon">
+                    <i class="fas fa-book-open"></i>
+                </div>
+            </div>
+          </div>
+
+          <div class="stat-card card-green">
+            <div class="card-inner">
+                <div class="stat-text">
+                    <p class="label">Tổng doanh thu</p>
+                    <h2 id="stat-revenue">0 ₫</h2>
+                    <div class="trend-badge" id="revenue-badge">
+                        ...
+                    </div>
+                </div>
+                <div class="stat-icon">
+                    <i class="fas fa-wallet"></i>
+                </div>
+            </div>
+          </div>
+
+          <div class="stat-card card-orange">
+            <div class="card-inner">
+                <div class="stat-text">
+                    <p class="label">Mã giảm giá</p>
+                    <h2 id="stat-coupons">0</h2>
+                    <div class="trend-badge positive">
+                        Active
+                    </div>
+                </div>
+                <div class="stat-icon">
+                    <i class="fas fa-ticket-alt"></i>
+                </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mini-stats-grid">
+            
+            <div class="mini-card">
+                <div class="mini-icon income"><i class="fas fa-chart-line"></i></div>
+                <div class="mini-info">
+                    <span class="mini-label">Doanh thu tháng này</span>
+                    <h3 id="detail-revenue-this">0 ₫</h3>
+                    <span class="mini-sub" id="detail-revenue-last">vs 0 ₫ tháng trước</span>
+                </div>
+                <div class="mini-badge" id="detail-revenue-growth"></div>
+            </div>
+
+            <div class="mini-card">
+                <div class="mini-icon orders"><i class="fas fa-shopping-bag"></i></div>
+                <div class="mini-info">
+                    <span class="mini-label">Đơn hàng tháng này</span>
+                    <h3 id="detail-orders-this">0</h3>
+                    <span class="mini-sub" id="detail-orders-last">vs 0 đơn tháng trước</span>
+                </div>
+                <div class="mini-badge" id="detail-orders-growth"></div>
+            </div>
+
+            <div class="mini-card">
+                <div class="mini-icon total"><i class="fas fa-award"></i></div>
+                <div class="mini-info">
+                    <span class="mini-label">Tổng khóa học đã bán</span>
+                    <h3 id="detail-total-sold">0</h3>
+                    <span class="mini-sub">Toàn thời gian</span>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="dashboard-main-section">
+            
+            <div class="section-box chart-box">
+                <div class="box-header">
+                    <div>
+                        <h3>Biểu Đồ Doanh Thu</h3>
+                        <p class="subtitle" id="chart-subtitle">So sánh hiệu suất kinh doanh</p>
+                    </div>
+                    <div class="chart-actions">
+                        <button class="filter-btn active" onclick="window.switchChart('WEEK')" id="btn-week">Tuần</button>
+                        <button class="filter-btn" onclick="window.switchChart('MONTH')" id="btn-month">Tháng</button>
+                    </div>
+                </div>
+                
+                <div class="chart-kpi">
+                    <div class="kpi-item">
+                        <span class="dot primary"></span> 
+                        <div>
+                            <span>Doanh thu kỳ này</span>
+                            <h4 id="current-period-total">0 đ</h4>
+                        </div>
+                    </div>
+                    <div class="kpi-item">
+                         <span class="growth-text" id="chart-growth">...</span>
+                    </div>
+                </div>
+
+                <div class="chart-wrapper">
+                    <canvas id="revenueChart"></canvas>
+                </div>
+            </div>
+
+            <div class="section-box top-course-box">
+                <div class="box-header">
+                    <h3>Top Bán Chạy</h3>
+                </div>
+                <div class="leaderboard-list" id="topCourseList">
+                    <div class="loading-state">
+                        <div class="spinner"></div> Đang tải...
+                    </div>
+                </div>
+            </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="../../assets/js/config.js"></script>
+  <script src="../../assets/js/main.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

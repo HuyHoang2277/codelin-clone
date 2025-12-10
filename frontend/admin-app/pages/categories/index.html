@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý Danh mục - Codelin Admin</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    
+    <link rel="stylesheet" href="categories.css">
+
+    <script src="../../assets/js/config.js"></script>
+    <script src="../../assets/js/main.js"></script>
+    <script>authGuard();</script>
+</head>
+<body>
+
+    <div class="layout-container">
+        <div id="sidebar-placeholder"></div>
+
+        <div class="main-content">
+            <div id="header-placeholder"></div>
+
+            <main class="content-area">
+                <div class="page-container">
+                    
+                    <div class="page-header-flex">
+                        <h2>Quản lý Danh mục</h2>
+                        <button id="openCreateModalBtn" class="btn-add-new">
+                            <i class="fas fa-plus"></i> Thêm Danh mục
+                        </button>
+                    </div>
+
+                    <div class="admin-toolbar">
+                        <div class="filter-controls">
+                            <div class="search-box">
+                                <i class="fas fa-search search-icon"></i>
+                                <input type="text" id="searchInput" placeholder="Tìm kiếm danh mục...">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table id="category-table" class="datatable">
+                            <thead>
+                                <tr>
+                                    <th width="60">ID</th>
+                                    <th>Tên Danh mục</th>
+                                    <th>Slug (Đường dẫn)</th>
+                                    <th>Danh mục Cha</th>
+                                    <th width="120" class="text-center">Hành động</th>
+                                </tr>
+                            </thead>
+                            <tbody id="category-table-body">
+                                <tr><td colspan="5" class="text-center py-4">Đang tải dữ liệu...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <div id="categoryModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Thêm Danh mục Mới</h3>
+                <span class="close-btn">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="createCategoryForm">
+                    
+                    <input type="hidden" id="cat-id">
+
+                    <div class="form-group">
+                        <label>Tên Danh mục <span class="req">*</span></label>
+                        <input type="text" id="cat-name" required placeholder="VD: Lập trình Web">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Danh mục Cha</label>
+                        <select id="cat-parent">
+                            <option value="">-- Là Danh mục Gốc (Root) --</option>
+                            </select>
+                        <small class="note">Nếu để trống, đây sẽ là danh mục cấp cao nhất.</small>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn-cancel close-btn-action">Hủy</button>
+                        <button type="submit" class="btn-save">Lưu lại</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="categories.js"></script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý Giao dịch - Codelin Admin</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="payment.css">
+
+    <script src="../../assets/js/config.js"></script>
+    <script src="../../assets/js/main.js"></script>
+    <script>authGuard();</script>
+</head>
+<body>
+
+    <div class="layout-container">
+        <!-- Sidebar -->
+        <div id="sidebar-placeholder"></div>
+
+        <div class="main-content">
+            <!-- Header -->
+            <div id="header-placeholder"></div>
+
+            <main class="content-area">
+                <div class="page-container">
+                    
+                    <div class="page-header">
+                        <div>
+                            <h2>Lịch sử Giao dịch</h2>
+                            <p class="text-muted">Theo dõi toàn bộ thanh toán từ học viên.</p>
+                        </div>
+                        <div class="header-actions">
+                            <button class="btn-refresh" id="refreshBtn">
+                                <i class="fas fa-sync-alt"></i> Làm mới
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Thống kê nhanh -->
+                    <div class="stats-grid">
+                        <div class="stat-card revenue">
+                            <div class="stat-icon"><i class="fas fa-coins"></i></div>
+                            <div class="stat-info">
+                                <h3>Tổng doanh thu</h3>
+                                <p class="stat-value" id="total-revenue">0 ₫</p>
+                            </div>
+                        </div>
+                        <div class="stat-card success">
+                            <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+                            <div class="stat-info">
+                                <h3>Giao dịch thành công</h3>
+                                <p class="stat-value" id="success-count">0</p>
+                            </div>
+                        </div>
+                        <div class="stat-card pending">
+                            <div class="stat-icon"><i class="fas fa-clock"></i></div>
+                            <div class="stat-info">
+                                <h3>Đang chờ xử lý</h3>
+                                <p class="stat-value" id="pending-count">0</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bảng dữ liệu -->
+                    <div class="table-wrapper">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Mã GD</th>
+                                    <th>Người thanh toán</th>
+                                    <th>Khóa học</th>
+                                    <th>Số tiền</th>
+                                    <th>Ngân hàng</th>
+                                    <th>Ngày tạo</th>
+                                    <th>Trạng thái</th>
+                                </tr>
+                            </thead>
+                            <tbody id="payment-table-body">
+                                <tr>
+                                    <td colspan="7" class="text-center loading-row">
+                                        <i class="fas fa-spinner fa-spin"></i> Đang tải dữ liệu...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="payment.js"></script>
+</body>
+</html>

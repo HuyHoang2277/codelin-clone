@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thanh toán | CodeLin</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <link rel="stylesheet" href="../css/header.css" />
+    <link rel="stylesheet" href="../css/footer.css" />
+    <link rel="stylesheet" href="../css/checkout.css" />
+  </head>
+  <body>
+    <div id="header-placeholder"></div>
+
+    <div class="checkout-wrapper">
+      <div class="container">
+        <div class="page-header">
+          <h1>Thanh toán</h1>
+          <p>Hoàn tất đơn hàng để bắt đầu học ngay hôm nay.</p>
+        </div>
+
+        <div class="checkout-grid">
+          <div class="col-left">
+            <div class="checkout-card">
+              <h3>Thông tin khóa học</h3>
+              <div class="course-item-preview">
+                <img id="courseThumb" src="" alt="Course" />
+                <div class="item-info">
+                  <h4 id="courseTitle">Đang tải...</h4>
+                  <p class="author">Bởi CodeLin Team</p>
+                  <div class="price-row">
+                    <span id="itemPrice" class="current-price">0 đ</span>
+                    <span id="itemOldPrice" class="old-price"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="checkout-card">
+              <h3>Phương thức thanh toán</h3>
+              <div class="payment-methods">
+                <label class="payment-option selected">
+                  <input
+                    type="radio"
+                    name="paymentMethod"
+                    value="VNPAY"
+                    checked
+                  />
+                  <div class="payment-card-content">
+                    <div class="brand-logo">
+                      <img
+                        src="https://vnpay.vn/s1/statics.vnpay.vn/2023/6/0oxhzjmxbksr1686814746013.png"
+                        alt="VNPay"
+                      />
+                    </div>
+                    <div class="method-info">
+                      <span class="name"
+                        >Ví VNPAY / Thẻ ATM / Internet Banking</span
+                      >
+                      <span class="desc">Thanh toán an toàn, nhanh chóng</span>
+                    </div>
+                    <i class="fas fa-check-circle check-icon"></i>
+                  </div>
+                </label>
+
+                <label class="payment-option disabled">
+                  <input
+                    type="radio"
+                    name="paymentMethod"
+                    value="MOMO"
+                    disabled
+                  />
+                  <div class="payment-card-content">
+                    <div class="brand-logo">
+                      <img
+                        src="https://upload.wikimedia.org/wikipedia/vi/f/fe/MoMo_Logo.png"
+                        alt="Momo"
+                      />
+                    </div>
+                    <div class="method-info">
+                      <span class="name">Ví Momo</span>
+                      <span class="desc">Bảo trì</span>
+                    </div>
+                  </div>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-right">
+            <div class="summary-card">
+              <h3>Tóm tắt đơn hàng</h3>
+
+              <div class="summary-row">
+                <span>Giá gốc:</span>
+                <span id="sumOriginalPrice">0 đ</span>
+              </div>
+
+              <div
+                class="summary-row discount"
+                id="rowCourseDiscount"
+                style="display: none"
+              >
+                <span>Giảm giá khóa học:</span>
+                <span id="valCourseDiscount">-0 đ</span>
+              </div>
+
+              <div class="coupon-section">
+                <div class="input-group">
+                  <i class="fas fa-ticket-alt"></i>
+                  <input
+                    type="text"
+                    id="couponInput"
+                    placeholder="Nhập mã giảm giá"
+                  />
+                  <button id="applyCouponBtn">Áp dụng</button>
+                </div>
+                <p id="couponMsg" class="coupon-message"></p>
+              </div>
+
+              <div
+                class="summary-row discount"
+                id="rowCouponDiscount"
+                style="display: none"
+              >
+                <span>Mã giảm giá (<span id="couponCodeDisplay"></span>):</span>
+                <span id="valCouponDiscount">-0 đ</span>
+              </div>
+
+              <div class="divider"></div>
+
+              <div class="summary-total">
+                <span>Thành tiền:</span>
+                <span id="finalTotal">0 đ</span>
+              </div>
+
+              <button id="confirmPaymentBtn" class="btn-checkout">
+                Thanh toán ngay
+              </button>
+
+              <p class="term-text">
+                Bằng việc hoàn tất thanh toán, bạn đồng ý với
+                <a href="#">Điều khoản sử dụng</a> của CodeLin.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="footer-placeholder"></div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sockjs-client/1.6.1/sockjs.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/stomp.js/2.3.3/stomp.min.js"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/common.js"></script>
+    <script src="../js/checkout.js"></script>
+  </body>
+</html>

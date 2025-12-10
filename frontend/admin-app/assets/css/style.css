@@ -1,0 +1,287 @@
+    /* ====== BIẾN MÀU SẮC (Theme Config) ====== */
+    :root {
+        --bg-body: #f4f7fe;      /* Màu nền tổng thể */
+        --bg-sidebar: #f4f7fe;   /* Nền sidebar trùng nền body */
+        --bg-white: #ffffff;     /* Màu trắng cho Card/Active */
+        --primary: #2b5ce7;      /* Màu xanh chủ đạo giống hình */
+        --text-main: #333333;    /* Chữ đen chính */
+        --text-gray: #a0aec0;    /* Chữ xám phụ */
+        --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.03); /* Đổ bóng nhẹ */
+        --radius: 20px;          /* Bo góc lớn */
+        --border-color: #123f7b;
+    }
+
+    /* ====== GLOBAL RESET ====== */
+    body {
+        font-family: 'Segoe UI', 'Roboto', Helvetica, Arial, sans-serif;
+        margin: 0;
+        background-color: var(--bg-body);
+        color: var(--text-main);
+        overflow-x: hidden; /* Tránh thanh cuộn ngang */
+    }
+
+    /* Layout Flexbox: Sidebar bên trái, Content bên phải */
+    .layout-container {
+        display: flex;
+        min-height: 100vh;
+        width: 100%;
+    }
+
+    /* ====== SIDEBAR (Sửa lại style Light Mode) ====== */
+    .sidebar {
+        width: 260px;
+        background-color: var(--bg-sidebar); /* Xóa gradient tối */
+        padding: 30px 20px;
+        flex-shrink: 0;
+        display: flex;
+        flex-direction: column;
+        height: 100vh;
+        position: sticky;
+        top: 0;
+        box-shadow: none; /* Xóa bóng đen cũ */
+    }
+
+    /* Logo/Brand */
+    .sidebar-brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 50px; /* Cách xa menu một chút */
+        padding-left: 10px;
+    }
+
+    .brand-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        background: var(--primary); /* Đổi sang màu xanh phẳng */
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 10px rgba(43, 92, 231, 0.3);
+    }
+    
+    .brand-text .brand-name {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: var(--text-main);
+    }
+    .brand-text .brand-sub {
+        display: none; /* Ẩn chữ nhỏ cho gọn giống mẫu */
+    }
+
+    /* Menu List */
+    .sidebar-nav {
+        list-style: none;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .sidebar-nav li {
+        margin: 0;
+    }
+
+    /* Link mặc định (Chưa Active) */
+    .sidebar-nav a {
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        padding: 15px 20px;
+        border-radius: 15px; /* Bo tròn mềm mại */
+        font-size: 1rem;
+        font-weight: 500;
+        color: var(--text-gray); /* Màu xám nhạt */
+        transition: all 0.3s ease;
+    }
+
+    .sidebar-nav a i {
+        width: 20px;
+        text-align: center;
+    }
+
+    /* Hover Link */
+    .sidebar-nav a:hover {
+        color: var(--primary);
+        background: rgba(43, 92, 231, 0.05);
+        transform: translateX(5px);
+    }
+
+    /* Link Active (Đang chọn) - Giống hình mẫu */
+    .sidebar-nav a.active {
+        background: var(--bg-white);
+        color: var(--text-main); /* Chữ đậm */
+        font-weight: 700;
+        box-shadow: var(--shadow-soft); /* Đổ bóng nhẹ nền trắng */
+    }
+    
+    /* Icon khi Active đổi màu xanh */
+    .sidebar-nav a.active i {
+        color: var(--primary);
+    }
+
+    /* Ẩn dấu chấm tròn cũ */
+    .sidebar-nav a.active::before {
+        display: none; 
+    }
+
+    /* Footer Sidebar */
+    .sidebar-footer {
+        margin-top: auto;
+        padding-top: 20px;
+        border-top: none;
+    }
+    .sidebar-footer .footer-top, .sidebar-footer .footer-sub {
+        display: none; /* Ẩn bớt footer cho thoáng */
+    }
+    /* Nút Logout giả lập giống menu item cuối */
+    .logout-link {
+        color: #ff4d4d !important;
+        margin-top: 10px;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        padding: 15px 20px;
+        font-weight: 500;
+        cursor: pointer;
+    }
+
+    /* ====== MAIN CONTENT WRAPPER ====== */
+    .main-content {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  background: #f4f7fe; 
+  position: relative;
+}
+    /* ====== HEADER STYLE (SỬA LẠI) ====== */
+
+/* 1. Khung Header chính */
+.header {
+  display: flex;
+  justify-content: space-between; /* Đẩy 2 phần sang 2 bên */
+  align-items: center;
+  padding: 20px 30px;
+  background-color: transparent; /* Nền trong suốt để lộ màu nền body */
+  border-bottom: none; /* Bỏ đường kẻ cũ */
+  box-shadow: none; /* Bỏ bóng cũ */
+  position: relative;
+  z-index: 50;
+  margin-bottom: 20px;
+}
+
+/* 2. Khu vực bên trái Header (Tiêu đề/Breadcrumb) */
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  color: #333; /* Chữ màu tối */
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+/* 3. Wrapper chứa Avatar + Dropdown */
+.profile-dropdown {
+  position: relative; /* Quan trọng để menu con định vị theo cái này */
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+/* 4. Ảnh Avatar */
+.profile-avatar {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #fff; /* Viền trắng cho nổi */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Bóng nhẹ */
+  transition: transform 0.2s ease;
+}
+
+.profile-avatar:hover {
+  transform: scale(1.05); /* Phóng to nhẹ khi hover */
+}
+
+/* 5. Menu Dropdown (Khung chứa nút đăng xuất/profile) */
+.dropdown-menu {
+  position: absolute;
+  top: 60px; /* Cách avatar một khoảng */
+  right: 0;  /* Căn lề phải thẳng hàng với avatar */
+  width: 240px;
+  background-color: #ffffff; /* Nền trắng tuyệt đối */
+  border-radius: 15px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1); /* Đổ bóng mềm mại */
+  padding: 10px;
+  border: 1px solid rgba(0,0,0,0.05); /* Viền rất mờ */
+  
+  /* Ẩn mặc định */
+  display: none; 
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: opacity 0.2s, transform 0.2s;
+  z-index: 100;
+}
+
+/* Class .show sẽ được JS thêm vào để hiện menu */
+.dropdown-menu.show {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Header nhỏ trong dropdown (Tên user) */
+.dropdown-header {
+  padding: 12px 15px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #333;
+  background: #f8f9fa; /* Nền xám rất nhạt */
+  border-radius: 10px;
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+/* Các link trong menu */
+.dropdown-menu a, 
+.dropdown-menu button {
+  display: flex; /* Để căn chỉnh icon nếu có */
+  width: 100%;
+  padding: 10px 15px;
+  font-size: 0.9rem;
+  color: #555; /* Chữ màu xám đậm */
+  text-decoration: none;
+  border-radius: 10px;
+  background: transparent;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  box-sizing: border-box;
+  transition: background 0.2s;
+}
+
+/* Hover vào các mục menu */
+.dropdown-menu a:hover, 
+.dropdown-menu button:hover {
+  background-color: #f0f2f5;
+  color: #2b5ce7; /* Màu xanh chủ đạo */
+}
+
+/* Đường kẻ phân cách */
+.dropdown-divider {
+  height: 1px;
+  background-color: #eee;
+  margin: 8px 0;
+}
+
+/* Nút Đăng xuất (Màu đỏ nhạt) */
+#logoutButton {
+  color: #ef4444; /* Màu đỏ */
+  font-weight: 500;
+}
+#logoutButton:hover {
+  background-color: #fef2f2; /* Nền đỏ rất nhạt */
+}

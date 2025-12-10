@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gửi Thông Báo | CodeLin Admin</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="notification.css">
+
+    <script src="../../assets/js/config.js"></script>
+    <script src="../../assets/js/main.js"></script>
+    <script>authGuard();</script>
+</head>
+<body>
+    <div class="layout-container">
+        <div id="sidebar-placeholder"></div>
+
+        <div class="main-content">
+            <div id="header-placeholder"></div>
+
+            <main class="content-area">
+                <div class="page-container">
+                    <div class="page-header-flex">
+                        <h2><i class="fas fa-bell"></i> Quản lý Thông báo</h2>
+                    </div>
+
+                    <div class="noti-grid">
+                        <div class="noti-card">
+                            <div class="card-header">
+                                <h3>Tạo thông báo mới</h3>
+                            </div>
+                            <div class="card-body">
+                                <form id="sendNotiForm">
+                                    <div class="form-group">
+                                        <label>Loại thông báo</label>
+                                        <div class="type-selector">
+                                            <label class="radio-box info">
+                                                <input type="radio" name="notiType" value="INFO" checked>
+                                                <span class="checkmark"><i class="fas fa-info-circle"></i> Info</span>
+                                            </label>
+                                            <label class="radio-box success">
+                                                <input type="radio" name="notiType" value="SUCCESS">
+                                                <span class="checkmark"><i class="fas fa-check-circle"></i> Success</span>
+                                            </label>
+                                            <label class="radio-box warning">
+                                                <input type="radio" name="notiType" value="WARNING">
+                                                <span class="checkmark"><i class="fas fa-exclamation-triangle"></i> Warning</span>
+                                            </label>
+                                            <label class="radio-box error">
+                                                <input type="radio" name="notiType" value="ERROR">
+                                                <span class="checkmark"><i class="fas fa-times-circle"></i> Error</span>
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label>Gửi đến</label>
+                                        <select id="targetType" class="form-control" onchange="toggleTargetInput()">
+                                            <option value="BROADCAST">📢 Tất cả người dùng (Broadcast)</option>
+                                            <option value="UNICAST">👤 Người dùng cụ thể (Theo ID)</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="form-group" id="userIdGroup" style="display: none;">
+                                        <label>User ID <span class="required">*</span></label>
+                                        <input type="text" id="targetUserId" class="form-control" placeholder="Nhập ID người dùng...">
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label>Tiêu đề <span class="required">*</span></label>
+                                        <input type="text" id="notiTitle" class="form-control" placeholder="VD: Bảo trì hệ thống">
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label>Nội dung <span class="required">*</span></label>
+                                        <textarea id="notiMessage" class="form-control" rows="4" placeholder="Nhập nội dung..."></textarea>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label>Link đích</label>
+                                        <input type="text" id="targetUrl" class="form-control" placeholder="VD: /courses">
+                                    </div>
+
+                                    <div class="form-actions">
+                                        <button type="submit" class="btn-send" id="sendBtn">
+                                            <i class="fas fa-paper-plane"></i> Gửi ngay
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                        <div class="noti-card">
+                            <div class="card-header">
+                                <h3>Lịch sử gửi</h3>
+                                <button class="btn-icon" onclick="loadNotificationLogs()"><i class="fas fa-sync"></i></button>
+                            </div>
+                            <div class="card-body p-0">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>Tiêu đề</th>
+                                            <th>Loại</th>
+                                            <th>Người nhận</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="notiLogBody">
+                                        <tr><td colspan="3" class="text-center">Chưa có lịch sử</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="notification.js"></script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Đang học | CodeLin</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <link rel="stylesheet" href="../css/HocKhoaHoc.css" />
+
+    <script src="https://www.youtube.com/iframe_api"></script>
+  </head>
+  <body>
+    <header class="learning-header">
+      <div class="header-left">
+        <button
+          class="btn-back"
+          id="btnBackToDetail"
+          title="Quay lại trang chi tiết"
+        >
+          <i class="fas fa-chevron-left"></i>
+        </button>
+        <div class="course-branding">
+          <span class="brand-logo"><i class="fas fa-code"></i></span>
+          <h1 id="courseTitleHeader">Đang tải dữ liệu...</h1>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <div class="progress-wrapper">
+          <div class="progress-stats">
+            <span id="progressPercent">0%</span>
+            <span class="progress-label">hoàn thành</span>
+          </div>
+          <div class="progress-track">
+            <div
+              class="progress-fill"
+              id="progressBarFill"
+              style="width: 0%"
+            ></div>
+          </div>
+        </div>
+        <button class="btn-notes" id="toggleNotesBtn">
+          <i class="fas fa-sticky-note"></i> Ghi chú
+        </button>
+      </div>
+    </header>
+
+    <div class="learning-container" id="learningContainer">
+      <main class="player-area">
+        <div class="video-outer">
+          <div class="video-wrapper">
+            <div id="player"></div>
+            <div id="videoOverlay" class="video-overlay">
+              <div class="loader"></div>
+              <p>Đang tải bài học...</p>
+            </div>
+          </div>
+
+          <div
+            class="sidebar-toggle-btn"
+            id="sidebarToggle"
+            title="Mở rộng / Thu nhỏ"
+          >
+            <i class="fas fa-chevron-right"></i>
+          </div>
+        </div>
+
+        <div class="lesson-content">
+          <div class="lesson-header">
+            <h2 id="lessonTitle">Chào mừng bạn đến với khóa học</h2>
+            <div class="lesson-nav">
+              <button class="nav-btn" id="prevBtn" disabled>
+                <i class="fas fa-arrow-left"></i> Bài trước
+              </button>
+              <button class="nav-btn primary" id="nextBtn" disabled>
+                Bài tiếp theo <i class="fas fa-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="lesson-desc-box">
+            <h3>Nội dung bài học</h3>
+            <div id="lessonDesc" class="desc-text">Chưa có nội dung mô tả.</div>
+          </div>
+        </div>
+      </main>
+
+      <aside class="course-sidebar">
+        <div class="sidebar-header">
+          <h3>Nội dung khóa học</h3>
+        </div>
+        <div class="sidebar-body" id="chaptersList">
+          <div style="padding: 20px; text-align: center; color: #999">
+            <i class="fas fa-circle-notch fa-spin"></i>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="notes-panel" id="notesPanel">
+      <div class="notes-header">
+        <h3>Ghi chú của tôi</h3>
+        <button id="closeNotesBtn"><i class="fas fa-times"></i></button>
+      </div>
+
+      <div class="notes-editor">
+        <div class="time-badge">Tại <span id="noteTimeTag">00:00</span></div>
+        <textarea
+          id="noteInput"
+          placeholder="Note lại kiến thức quan trọng..."
+        ></textarea>
+        <button class="btn-save-note" id="saveNoteBtn">Tạo ghi chú</button>
+      </div>
+
+      <div class="notes-list" id="notesList"></div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sockjs-client/1.6.1/sockjs.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/stomp.js/2.3.3/stomp.min.js"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/hocKhoaHoc.js"></script>
+  </body>
+</html>

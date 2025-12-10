@@ -1,0 +1,313 @@
+:root {
+  --primary-color: #0d6efd;
+  --primary-hover: #0b5ed7;
+  --bg-body: #f7f9fa;
+  --white: #ffffff;
+  --text-main: #1c1d1f;
+  --text-light: #6a6f73;
+  --border-color: #d1d7dc;
+  --success: #198754;
+  --error: #dc3545;
+  --radius: 12px;
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  font-family: "Inter", sans-serif;
+  background-color: var(--bg-body);
+  color: var(--text-main);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.checkout-wrapper {
+  padding: 40px 0 80px;
+  min-height: 80vh;
+}
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.page-header {
+  margin-bottom: 30px;
+}
+.page-header h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+  color: var(--text-main);
+}
+.page-header p {
+  color: var(--text-light);
+}
+
+/* LAYOUT */
+.checkout-grid {
+  display: flex;
+  gap: 40px;
+  position: relative;
+}
+.col-left {
+  flex: 1;
+}
+.col-right {
+  width: 380px;
+}
+
+/* CARDS */
+.checkout-card,
+.summary-card {
+  background: var(--white);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+.checkout-card h3,
+.summary-card h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: var(--text-main);
+}
+
+/* ITEM PREVIEW */
+.course-item-preview {
+  display: flex;
+  gap: 15px;
+}
+.course-item-preview img {
+  width: 120px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid #eee;
+}
+.item-info h4 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.item-info .author {
+  font-size: 0.85rem;
+  color: var(--text-light);
+  margin-bottom: 8px;
+}
+.current-price {
+  font-weight: 700;
+  color: var(--primary-color);
+  font-size: 1rem;
+  margin-right: 8px;
+}
+.old-price {
+  text-decoration: line-through;
+  color: var(--text-light);
+  font-size: 0.9rem;
+}
+
+/* PAYMENT METHODS */
+.payment-option {
+  display: block;
+  margin-bottom: 15px;
+  cursor: pointer;
+}
+.payment-option input {
+  display: none;
+}
+
+.payment-card-content {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px;
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius);
+  transition: 0.2s;
+  position: relative;
+}
+
+/* Hover & Active State */
+.payment-option:not(.disabled):hover .payment-card-content {
+  border-color: #9ec5fe;
+}
+.payment-option input:checked + .payment-card-content {
+  border-color: var(--primary-color);
+  background-color: #f0f7ff;
+}
+
+.brand-logo img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+.method-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.method-info .name {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.method-info .desc {
+  font-size: 0.8rem;
+  color: var(--text-light);
+}
+
+.check-icon {
+  color: var(--primary-color);
+  font-size: 1.2rem;
+  opacity: 0;
+  transform: scale(0.5);
+  transition: 0.2s;
+}
+.payment-option input:checked + .payment-card-content .check-icon {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.payment-option.disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  filter: grayscale(1);
+}
+
+/* SUMMARY STICKY */
+.summary-card {
+  position: sticky;
+  top: 100px;
+  border-top: 4px solid var(--primary-color); /* Điểm nhấn */
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  font-size: 0.95rem;
+  color: var(--text-main);
+}
+.summary-row span:last-child {
+  font-weight: 600;
+}
+.summary-row.discount span:last-child {
+  color: var(--error);
+}
+
+.coupon-section {
+  margin: 20px 0;
+}
+.input-group {
+  display: flex;
+  gap: 8px;
+  position: relative;
+}
+.input-group i {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #999;
+}
+.input-group input {
+  flex: 1;
+  padding: 10px 10px 10px 36px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  outline: none;
+  transition: 0.2s;
+}
+.input-group input:focus {
+  border-color: var(--primary-color);
+}
+.input-group button {
+  background: var(--text-main);
+  color: white;
+  border: none;
+  padding: 0 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.input-group button:hover {
+  background: #000;
+}
+
+.coupon-message {
+  font-size: 0.85rem;
+  margin-top: 8px;
+  display: none;
+}
+.coupon-message.success {
+  color: var(--success);
+  display: block;
+}
+.coupon-message.error {
+  color: var(--error);
+  display: block;
+}
+
+.divider {
+  height: 1px;
+  background: var(--border-color);
+  margin: 20px 0;
+}
+
+.summary-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+.summary-total span:last-child {
+  color: var(--primary-color);
+  font-size: 1.5rem;
+}
+
+.btn-checkout {
+  width: 100%;
+  padding: 14px;
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.2s;
+  box-shadow: 0 4px 12px rgba(13, 110, 253, 0.3);
+}
+.btn-checkout:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-2px);
+}
+
+.term-text {
+  font-size: 0.75rem;
+  color: var(--text-light);
+  text-align: center;
+  margin-top: 15px;
+}
+.term-text a {
+  color: var(--text-main);
+  text-decoration: underline;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .checkout-grid {
+    flex-direction: column;
+  }
+  .col-right {
+    width: 100%;
+  }
+  .summary-card {
+    position: static;
+  }
+}

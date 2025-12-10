@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Trang cá nhân | CodeLin</title>
+
+    <!-- Fonts & Icons -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="../css/header.css" />
+    <link rel="stylesheet" href="../css/footer.css" />
+    <link rel="stylesheet" href="../css/Profile.css" />
+    <!-- Style riêng -->
+  </head>
+  <body>
+    <!-- HEADER -->
+    <div id="header-placeholder"></div>
+
+    <!-- MAIN CONTAINER -->
+    <div class="profile-container">
+      <!-- BANNER BACKGROUND (Optional decoration) -->
+      <div class="profile-banner"></div>
+
+      <div class="profile-layout container">
+        <!-- LEFT COLUMN: USER INFO -->
+        <aside class="profile-sidebar">
+          <div class="avatar-wrapper">
+            <img
+              id="userAvatarLarge"
+              src="https://ui-avatars.com/api/?name=User"
+              alt="Avatar"
+            />
+          </div>
+
+          <h1 class="profile-name" id="profileName">Đang tải...</h1>
+          <p class="profile-username" id="profileUsername">@...</p>
+
+          <div class="profile-actions">
+            <!-- Nút này sẽ dẫn sang trang Settings để sửa thông tin -->
+            <a href="Settings.html" class="btn-edit-profile"
+              ><i class="fas fa-pen"></i> Sửa hồ sơ</a
+            >
+          </div>
+
+          <div class="profile-stats">
+            <div class="stat-item">
+              <i class="fas fa-clock"></i>
+              <span id="joinDate">Tham gia từ ...</span>
+            </div>
+          </div>
+        </aside>
+
+        <!-- RIGHT COLUMN: CONTENT -->
+        <main class="profile-content">
+          <!-- 1. HEATMAP SECTION -->
+          <section class="heatmap-section">
+            <div class="section-header">
+              <h3>Hoạt động trong 12 tháng qua</h3>
+              <!-- Dropdown năm (Mock) -->
+              <div class="year-select">2025</div>
+            </div>
+
+            <div class="heatmap-container">
+              <div class="heatmap-scroll">
+                <div class="heatmap-grid" id="heatmapGrid">
+                  <!-- JS render ô vuông -->
+                </div>
+              </div>
+              <div class="heatmap-legend">
+                <span>Ít hơn</span>
+                <span class="box level-0"></span>
+                <span class="box level-1"></span>
+                <span class="box level-2"></span>
+                <span class="box level-3"></span>
+                <span class="box level-4"></span>
+                <span>Nhiều hơn</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2. ENROLLED COURSES -->
+          <section class="courses-section">
+            <div class="tabs">
+              <button class="tab-item active">
+                Khóa học đã đăng ký (<span id="courseCount">0</span>)
+              </button>
+            </div>
+
+            <div class="profile-courses-grid" id="enrolledCoursesList">
+              <!-- JS render Course Cards -->
+              <div class="course-skeleton"></div>
+              <div class="course-skeleton"></div>
+              <div class="course-skeleton"></div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer id="footer-placeholder"></footer>
+
+    <!-- SCRIPTS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sockjs-client/1.6.1/sockjs.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/stomp.js/2.3.3/stomp.min.js"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/common.js"></script>
+    <script src="../js/Profile.js"></script>
+  </body>
+</html>

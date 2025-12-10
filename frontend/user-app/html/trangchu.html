@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CodeLin - Học Lập Trình Để Đi Làm</title>
+
+    <!-- Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../css/header.css" />
+    <link rel="stylesheet" href="../css/TrangChu.css" />
+    <link rel="stylesheet" href="../css/footer.css" />
+  </head>
+  <body>
+    <!-- HEADER (Common JS sẽ load vào đây) -->
+    <div id="header-placeholder"></div>
+
+    <!-- MAIN CONTENT -->
+    <div class="home-container">
+      <!-- 1. SLIDER BANNER -->
+      <section class="slider-container">
+        <div class="slider-wrapper" id="sliderWrapper">
+          <div
+            class="slide"
+            style="background: linear-gradient(to right, #7612ff, #05b2ff)"
+          >
+            <div class="slide-content">
+              <h2>Học ReactJS Miễn Phí!</h2>
+              <p>
+                Khóa học ReactJS từ cơ bản tới nâng cao. Hoàn thành dự án thực
+                tế sau khóa học.
+              </p>
+              <button class="btn-slide">Đăng ký ngay</button>
+            </div>
+            <div class="slide-image">
+              <img
+                src="https://files.fullstack.edu.vn/f8-prod/banners/Banner_04_2.png"
+                alt="ReactJS"
+              />
+            </div>
+          </div>
+          <div
+            class="slide"
+            style="background: linear-gradient(to right, #fe2c55, #ff0f7b)"
+          >
+            <div class="slide-content">
+              <h2>CODELIN trên Youtube</h2>
+              <p>
+                CODELIN được nhắc tới ở mọi nơi, ở đâu có cơ hội việc làm cho
+                nghề IT, ở đó có CODELIN.
+              </p>
+              <button class="btn-slide">Truy cập kênh</button>
+            </div>
+            <div class="slide-image">
+              <img
+                src="https://files.fullstack.edu.vn/f8-prod/banners/Banner_03_youtube.png"
+                alt="Youtube"
+              />
+            </div>
+          </div>
+          <div
+            class="slide"
+            style="background: linear-gradient(to right, #007bff, #00c6ff)"
+          >
+            <div class="slide-content">
+              <h2>Thành Quả Học Viên</h2>
+              <p>
+                Hàng nghìn học viên đã có việc làm ngon nghẻ nhờ các khóa học
+                tại CodeLin.
+              </p>
+              <button class="btn-slide">Xem thành quả</button>
+            </div>
+            <div class="slide-image">
+              <img
+                src=" "
+                alt="Thành quả"
+              />
+            </div>
+          </div>
+        </div>
+
+        <button class="slider-btn prev" onclick="moveSlide(-1)">
+          <i class="fas fa-chevron-left"></i>
+        </button>
+        <button class="slider-btn next" onclick="moveSlide(1)">
+          <i class="fas fa-chevron-right"></i>
+        </button>
+        <div class="slider-dots" id="sliderDots"></div>
+      </section>
+
+      <!-- 2. DANH MỤC NỔI BẬT -->
+      <section class="course-section" id="categories">
+        <div class="section-header">
+          <h3 class="section-title">Danh mục nổi bật</h3>
+        </div>
+        <div class="categories-grid" id="fixedCategoriesList">
+          <!-- JS sẽ render danh mục vào đây -->
+        </div>
+      </section>
+
+      <!-- 3. KHÓA HỌC MỚI NHẤT -->
+      <section class="course-section" id="new-courses">
+        <div class="section-header">
+          <h3 class="section-title">
+            Khóa học mới nhất <span class="badge-new">New</span>
+          </h3>
+          <a href="AllCourses.html" class="view-all-btn"
+            >Xem tất cả <i class="fas fa-chevron-right"></i
+          ></a>
+        </div>
+        <div class="courses-grid" id="newCoursesList">
+          <!-- Skeleton Loading -->
+          <div class="course-skeleton"></div>
+          <div class="course-skeleton"></div>
+          <div class="course-skeleton"></div>
+          <div class="course-skeleton"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- FOOTER -->
+    <footer id="footer-placeholder"></footer>
+
+    <!-- SCRIPTS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sockjs-client/1.6.1/sockjs.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/stomp.js/2.3.3/stomp.min.js"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/common.js"></script>
+    <script src="../js/TrangChu.js"></script>
+  </body>
+</html>

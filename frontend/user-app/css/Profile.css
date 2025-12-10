@@ -1,0 +1,367 @@
+/* --- VARIABLES --- */
+:root {
+  --primary-color: #0d6efd;
+  --text-main: #292929;
+  --text-light: #757575;
+  --bg-body: #f8f9fa;
+  --border-color: #e8ebed;
+}
+
+body {
+  background-color: var(--bg-body);
+  font-family: "Inter", sans-serif;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.profile-container {
+  padding-top: 80px; /* Header height */
+  padding-bottom: 60px;
+}
+
+/* --- LAYOUT --- */
+.profile-layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 40px;
+  margin-top: -30px; /* Đẩy lên đè vào banner ảo nếu có */
+}
+
+/* --- LEFT SIDEBAR --- */
+.profile-sidebar {
+  text-align: left;
+}
+
+.avatar-wrapper {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  border: 5px solid white;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  margin-bottom: 15px;
+  background: #fff;
+}
+.avatar-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-name {
+  font-size: 1.6rem;
+  font-weight: 800;
+  margin-bottom: 4px;
+  color: var(--text-main);
+}
+.profile-username {
+  color: var(--text-light);
+  font-size: 1rem;
+  margin-bottom: 20px;
+}
+
+.profile-actions {
+  margin-bottom: 20px;
+}
+.btn-edit-profile {
+  display: block;
+  width: 100%;
+  text-align: center;
+  padding: 8px 0;
+  background: #f0f0f0;
+  color: #333;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  border: 1px solid #ddd;
+  transition: 0.2s;
+}
+.btn-edit-profile:hover {
+  background: #e5e5e5;
+}
+
+.profile-stats {
+  border-top: 1px solid #eee;
+  padding-top: 15px;
+}
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #555;
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+}
+.stat-item i {
+  color: #888;
+  width: 20px;
+  text-align: center;
+}
+
+/* --- HEATMAP SECTION --- */
+.heatmap-section {
+  background: white;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 30px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+.section-header h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #333;
+  margin: 0;
+}
+.year-select {
+  font-size: 0.9rem;
+  color: #666;
+  cursor: pointer;
+}
+
+/* Heatmap Grid */
+.heatmap-scroll {
+  overflow-x: auto;
+  padding-bottom: 10px;
+}
+.heatmap-grid {
+  display: grid;
+  grid-template-rows: repeat(7, 12px); /* 7 ngày trong tuần */
+  grid-auto-flow: column; /* Chảy theo cột (tuần) */
+  gap: 3px;
+  width: max-content;
+}
+
+.day-square {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  background-color: #ebedf0; /* Level 0 */
+  cursor: pointer;
+}
+.day-square:hover {
+  border: 1px solid rgba(0, 0, 0, 0.3);
+}
+
+/* Colors for activity levels (Giống Github/F8) */
+.day-square[data-level="1"] {
+  background-color: #9be9a8;
+}
+.day-square[data-level="2"] {
+  background-color: #40c463;
+}
+.day-square[data-level="3"] {
+  background-color: #30a14e;
+}
+.day-square[data-level="4"] {
+  background-color: #216e39;
+}
+
+.heatmap-legend {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+  font-size: 0.75rem;
+  color: #666;
+  margin-top: 10px;
+}
+.heatmap-legend .box {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  display: inline-block;
+}
+.heatmap-legend .level-0 {
+  background: #ebedf0;
+}
+.heatmap-legend .level-1 {
+  background: #9be9a8;
+}
+.heatmap-legend .level-2 {
+  background: #40c463;
+}
+.heatmap-legend .level-3 {
+  background: #30a14e;
+}
+.heatmap-legend .level-4 {
+  background: #216e39;
+}
+
+/* --- COURSES LIST --- */
+/* --- COURSES LIST (Giao diện mới) --- */
+.courses-section {
+  margin-top: 30px;
+}
+
+.tabs {
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 25px;
+}
+.tab-item {
+  background: none;
+  border: none;
+  padding: 12px 24px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-light);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: 0.2s;
+}
+.tab-item:hover {
+  color: var(--primary-color);
+}
+.tab-item.active {
+  border-bottom-color: var(--primary-color);
+  color: var(--primary-color);
+}
+
+/* Grid: Chuyển thành 1 cột để hiển thị thẻ ngang cho đẹp */
+.profile-courses-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* --- HORIZONTAL CARD (THẺ NGANG SANG TRỌNG) --- */
+.course-card-profile {
+  display: flex; /* Ngang */
+  background: var(--white);
+  border: 1px solid var(--border-color);
+  border-radius: 16px; /* Bo góc mềm */
+  overflow: hidden;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+  height: 160px; /* Chiều cao cố định */
+}
+
+.course-card-profile:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+  border-color: #b3d7ff;
+}
+
+/* Ảnh bên trái */
+.card-thumb {
+  width: 260px; /* Rộng cố định */
+  height: 100%;
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.card-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Cắt ảnh chuẩn không bị méo */
+  transition: transform 0.5s;
+}
+
+.course-card-profile:hover .card-thumb img {
+  transform: scale(1.05);
+}
+
+/* Nội dung bên phải */
+.card-body {
+  flex: 1;
+  padding: 20px 25px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* Căn đều trên dưới */
+}
+
+.card-header-group {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.card-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-main);
+  margin: 0 0 5px 0;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 1; /* Chỉ hiện 1 dòng tiêu đề */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card-instructor {
+  font-size: 14px;
+  color: var(--text-light);
+  margin: 0;
+}
+
+/* Khu vực tiến độ */
+.progress-area {
+  margin-top: auto; /* Đẩy xuống đáy */
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-light);
+}
+.progress-info strong {
+  color: var(--primary-color);
+}
+
+.progress-bg {
+  width: 100%;
+  height: 8px;
+  background-color: #f1f5f9;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 15px;
+}
+
+.progress-fill {
+  height: 100%;
+  background-color: var(--primary-color);
+  border-radius: 4px;
+  transition: width 0.6s ease;
+}
+
+/* Nút hành động text */
+.action-link {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--primary-color);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.action-link:hover {
+  text-decoration: underline;
+}
+
+/* RESPONSIVE MOBILE */
+@media (max-width: 768px) {
+  .course-card-profile {
+    flex-direction: column; /* Mobile thì quay về dọc */
+    height: auto;
+  }
+  .card-thumb {
+    width: 100%;
+    height: 180px;
+  }
+}

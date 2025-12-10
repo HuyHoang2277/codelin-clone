@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Đăng Nhập - CodeLin</title>
+
+    <!-- CSS giao diện animation (style.css của CodePen) -->
+    <link rel="stylesheet" href="../css/Login.css" />
+  </head>
+  <body>
+    <div class="wrapper" id="container">
+      <!-- FORM ĐĂNG KÝ (Sign Up) -->
+      <div class="form-wrapper sign-up">
+        <form id="registerForm">
+          <h2>Đăng ký</h2>
+
+          <div class="input-group">
+            <input type="text" id="regName" required />
+            <label for="regName">Họ và tên</label>
+          </div>
+
+          <div class="input-group">
+            <input type="email" id="regEmail" required />
+            <label for="regEmail">Email</label>
+          </div>
+
+          <div class="input-group">
+            <input type="password" id="regPassword" required />
+            <label for="regPassword">Mật khẩu</label>
+          </div>
+
+          <div class="input-group">
+            <input type="password" id="regRePassword" required />
+            <label for="regRePassword">Nhập lại mật khẩu</label>
+          </div>
+
+          <label class="remember">
+            <input type="checkbox" id="acceptTerms" required />
+            <span>Tôi đồng ý với điều khoản</span>
+          </label>
+
+          <button type="submit" id="btnRegSubmit" class="btn">Đăng ký</button>
+
+          <div class="sign-link">
+            <p>
+              Đã có tài khoản?
+              <a href="#" class="signIn-link">Đăng nhập</a>
+            </p>
+          </div>
+        </form>
+      </div>
+
+      <!-- FORM ĐĂNG NHẬP (Sign In) -->
+      <div class="form-wrapper sign-in">
+        <form id="loginForm">
+          <h2>Đăng nhập</h2>
+
+          <div class="input-group">
+            <input type="email" id="loginEmail" required />
+            <label for="loginEmail">Email</label>
+          </div>
+
+          <div class="input-group">
+            <input type="password" id="loginPassword" required />
+            <label for="loginPassword">Mật khẩu</label>
+          </div>
+
+          <div class="options-row">
+            <label class="remember">
+              <input type="checkbox" id="rememberMe" />
+              <span>Ghi nhớ</span>
+            </label>
+            <a href="#" class="forgot-pass" id="forgotPasswordLink"
+              >Quên mật khẩu?</a
+            >
+          </div>
+
+          <button type="submit" id="btnLoginSubmit" class="btn">
+            Đăng nhập
+          </button>
+
+          <div class="sign-link">
+            <p>
+              Chưa có tài khoản?
+              <a href="#" class="signUp-link">Đăng ký</a>
+            </p>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- JS backend & logic của bạn -->
+    <script src="../js/config.js"></script>
+    <script src="../js/Login.js"></script>
+
+    <!-- JS nhỏ bật/tắt animation giống CodePen -->
+  </body>
+</html>

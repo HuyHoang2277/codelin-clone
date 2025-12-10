@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý User - Codelin Admin</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    
+    <link rel="stylesheet" href="users.css">
+
+    <script src="../../assets/js/config.js"></script>
+    <script src="../../assets/js/main.js"></script>
+    
+    <script>authGuard();</script>
+</head>
+
+<body>
+
+    <div class="layout-container">
+        
+        <div id="sidebar-placeholder"></div>
+
+        <div class="main-content">
+            
+            <div id="header-placeholder"></div>
+
+            <main class="content-area">
+                <div class="page-container">
+                    
+                    <div class="page-header-flex" style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 20px;">
+                        <h2>Quản lý Người dùng</h2>
+                        <div class="user-stats">
+                            <span class="badge bg-primary" id="userCountDisplay" style="font-size: 14px; padding: 8px 12px;">Đang tải...</span>
+                        </div>
+                    </div>
+                    
+                    <div class="admin-toolbar" style="background: white; padding: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); margin-bottom: 20px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 15px;">
+                        
+                        <div class="filter-controls" style="display: flex; gap: 10px;">
+                            <input type="text" id="searchInput" placeholder="Tìm theo email..." style="padding: 8px; border: 1px solid #ddd; border-radius: 4px; width: 250px;">
+                            
+                            <select id="roleFilter" style="padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+                                <option value="">-- Tất cả Role --</option>
+                                <option value="ROLE_USER">Người dùng (User)</option>
+                                <option value="ROLE_ADMIN">Quản trị viên (Admin)</option>
+                                <option value="ROLE_SUPER_ADMIN">Super Admin</option>
+                            </select>
+                            
+                            <button id="searchButton" class="btn-primary" style="padding: 8px 15px; border: none; border-radius: 4px; cursor: pointer; background: #4361ee; color: white;">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+
+                        <div class="action-buttons" style="display: flex; gap: 10px;">
+                            <button id="viewDetailBtn" class="btn-action btn-view" disabled style="background: #3b82f6; color: white; border: none; padding: 8px 15px; border-radius: 4px; opacity: 0.6; cursor: not-allowed;">
+                                <i class="fas fa-info-circle"></i> Chi tiết
+                            </button>
+                            
+                            <button id="upgradeBtn" class="btn-action btn-upgrade" disabled style="display: none; background: #f59e0b; color: white; border: none; padding: 8px 15px; border-radius: 4px;">
+                                <i class="fas fa-arrow-up"></i> Nâng Admin
+                            </button>
+                            
+                            <button id="downgradeBtn" class="btn-action btn-downgrade" disabled style="display: none; background: #6366f1; color: white; border: none; padding: 8px 15px; border-radius: 4px;">
+                                <i class="fas fa-arrow-down"></i> Hạ User
+                            </button>
+                            
+                            <button id="banBtn" class="btn-action btn-ban" disabled style="background: #ef476f; color: white; border: none; padding: 8px 15px; border-radius: 4px; opacity: 0.6; cursor: not-allowed;">
+                                <i class="fas fa-lock"></i> Khóa
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive" style="background: white; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); overflow: hidden;">
+                        <table class="table" style="width: 100%; border-collapse: collapse;">
+                            <thead style="background: #f8f9fa; border-bottom: 2px solid #eee;"> 
+                                <tr> 
+                                    <th style="padding: 12px; text-align: left;">ID</th> 
+                                    <th style="padding: 12px; text-align: left;">Tài khoản</th> 
+                                    <th style="padding: 12px; text-align: left;">Phân quyền (Role)</th> 
+                                    <th style="padding: 12px; text-align: left;">Trạng thái</th> 
+                                    <th style="padding: 12px; text-align: right;">#</th> 
+                                </tr> 
+                            </thead>
+                            <tbody id="user-table-body">
+                                <tr><td colspan="5" style="text-align: center; padding: 20px; color: #666;">Đang tải dữ liệu...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <div id="userDetailModal" class="modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:1000; justify-content:center; align-items:center;">
+        <div class="modal-content" style="background:white; padding:30px; width:500px; border-radius:12px; position:relative; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);">
+            <span class="close-btn" onclick="document.getElementById('userDetailModal').style.display='none'" style="position:absolute; right:20px; top:15px; cursor:pointer; font-size:24px; color:#999;">&times;</span>
+            
+            <h3 style="margin-top:0; border-bottom:1px solid #eee; padding-bottom:15px;">Thông tin chi tiết</h3>
+            
+            <div id="userDetailContent" style="margin-top:20px; min-height: 200px;">
+                Loading...
+            </div>
+            
+            <div style="text-align: right; margin-top: 20px; border-top: 1px solid #eee; padding-top: 15px;">
+                <button onclick="document.getElementById('userDetailModal').style.display='none'" style="padding: 8px 20px; background: #64748b; color: white; border: none; border-radius: 6px; cursor: pointer;">Đóng</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="users.js"></script>
+</body>
+</html>

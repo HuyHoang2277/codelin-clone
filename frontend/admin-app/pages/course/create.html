@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tạo Khóa học mới - Codelin Admin</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    
+    <link rel="stylesheet" href="create.css">
+
+    <script src="../../assets/js/config.js"></script>
+    <script src="../../assets/js/main.js"></script>
+    <script>authGuard();</script>
+</head>
+
+<body>
+
+    <div class="layout-container">
+        
+        <div id="sidebar-placeholder"></div>
+
+        <div class="main-content">
+            
+            <div id="header-placeholder"></div>
+
+            <main class="content-area">
+                <div class="page-container">
+                    
+                    <div class="detail-header">
+                        <button type="button" class="btn-back" id="backToCoursesBtn">
+                            <i class="fas fa-arrow-left"></i> Quay lại Danh sách
+                        </button>
+                        <h2>Tạo Khóa học mới</h2>
+                    </div>
+
+                    <div class="create-section">
+                        <form id="courseCreateForm">
+                            <div class="form-grid">
+                                <div class="form-column">
+                                    <div class="form-group">
+                                        <label for="course-title">Tiêu đề Khóa học <span class="req">*</span></label>
+                                        <input type="text" id="course-title" required placeholder="VD: Lập trình Java từ đầu...">
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="course-slug">Slug (URL thân thiện)</label>
+                                        <input type="text" id="course-slug" placeholder="Tự động tạo từ tiêu đề..." disabled style="background-color: #f8f9fa; color: #6c757d;">
+                                    </div>
+
+                                    <div class="row-group">
+                                        <div class="form-group half">
+                                            <label for="course-price">Giá gốc (VNĐ) <span class="req">*</span></label>
+                                            <input type="number" id="course-price" value="0" min="0" required>
+                                        </div>
+                                        <div class="form-group half">
+                                            <label for="course-discount-price">Giá khuyến mãi (VNĐ)</label>
+                                            <input type="number" id="course-discount-price" value="0" min="0">
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="course-thumbnail">Ảnh bìa (Thumbnail)</label>
+                                        <div class="file-upload-wrapper">
+                                            <input type="file" id="course-thumbnail" accept="image/png, image/jpeg, image/jpg">
+                                            <span class="file-custom">Click để chọn ảnh...</span>
+                                        </div>
+                                        <small class="text-muted">Kích thước đề xuất: 1280x720 (JPG, PNG)</small>
+                                    </div>
+                                </div>
+
+                                <div class="form-column">
+                                    <div class="form-group full-height">
+                                        <label>Chọn Danh mục <span class="req">*</span></label>
+                                        
+                                        <div class="category-wrapper">
+                                            <div class="cat-search-box">
+                                                <i class="fas fa-search"></i>
+                                                <input type="text" id="categorySearchInput" placeholder="Lọc nhanh danh mục...">
+                                            </div>
+
+                                            <div id="category-checkbox-list" class="category-list-box">
+                                                <div style="text-align:center; padding:20px; color:#888">
+                                                    <i class="fas fa-spinner fa-spin"></i> Đang tải danh mục...
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group full-width">
+                                    <label for="course-description">Mô tả ngắn</label>
+                                    <textarea id="course-description" rows="5" placeholder="Giới thiệu sơ lược về nội dung khóa học..."></textarea>
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <div id="course-create-message"></div>
+                                <button type="submit" class="btn-save">
+                                    <i class="fas fa-save"></i> Lưu & Tiếp tục (Thêm bài học)
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="create.js"></script>
+</body>
+</html>

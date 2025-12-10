@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chi tiết khóa học | CodeLin</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <link rel="stylesheet" href="../css/header.css" />
+    <link rel="stylesheet" href="../css/footer.css" />
+    <link rel="stylesheet" href="../css/CourseDetail.css" />
+  </head>
+  <body>
+    <div id="header-placeholder"></div>
+
+    <div class="main-wrapper">
+      <div class="hero-section">
+        <div class="container hero-container">
+          <div class="hero-content">
+            <div class="breadcrumbs">
+              <a href="TrangChu.html">Trang chủ</a>
+              <i class="fas fa-chevron-right"></i>
+              <span id="crumbTitle">...</span>
+            </div>
+
+            <div id="categoryBadgeContainer" style="margin-bottom: 12px"></div>
+
+            <h1 id="courseTitle">Đang tải dữ liệu...</h1>
+            <p class="hero-desc" id="courseSubtitle">...</p>
+
+            <div class="hero-metrics">
+              <div class="rating-group">
+                <span class="score" id="ratingScore">0.0</span>
+                <div class="stars">
+                  <i class="fas fa-star"></i><i class="fas fa-star"></i
+                  ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                  ><i class="fas fa-star"></i>
+                </div>
+                <a href="#reviews" class="count"
+                  >(<span id="reviewCountHero">0</span> đánh giá)</a
+                >
+              </div>
+              <div class="student-group">
+                <i class="fas fa-user-friends"></i>
+                <span id="studentCount">0</span> học viên
+              </div>
+            </div>
+
+            <div class="hero-author">
+              Được tạo bởi <a href="#" id="instructorName">CodeLin Team</a> •
+              <i class="fas fa-globe"></i> Tiếng Việt
+            </div>
+
+            <div class="last-update">
+              <i class="fas fa-exclamation-circle"></i> Cập nhật lần cuối
+              <span id="lastUpdate">...</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container body-container">
+        <div class="left-col">
+          <div class="content-box learn-box">
+            <h3>Bạn sẽ học được gì?</h3>
+            <div class="learn-grid">
+              <div class="learn-item">
+                <i class="fas fa-check"></i>
+                <span>Xây dựng các dự án thực tế từ A-Z</span>
+              </div>
+              <div class="learn-item">
+                <i class="fas fa-check"></i>
+                <span>Nắm vững kiến thức cốt lõi và nâng cao</span>
+              </div>
+              <div class="learn-item">
+                <i class="fas fa-check"></i>
+                <span>Tư duy lập trình và giải quyết vấn đề</span>
+              </div>
+              <div class="learn-item">
+                <i class="fas fa-check"></i>
+                <span>Kỹ năng làm việc nhóm và Git</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="content-box">
+            <h3>Nội dung khóa học</h3>
+            <div class="curriculum-info">
+              <span id="totalChapters">0 chương</span> •
+              <span id="totalLessons">0 bài học</span> •
+              <span>Thời lượng <span id="totalDuration">00:00</span></span>
+            </div>
+            <div class="accordion" id="chaptersContainer">
+              <div class="skeleton-bar"></div>
+              <div class="skeleton-bar"></div>
+            </div>
+          </div>
+
+          <div class="content-box">
+            <h3>Mô tả chi tiết</h3>
+            <div class="desc-content" id="courseDescription"></div>
+          </div>
+
+          <div class="content-box" id="reviews">
+            <h3>
+              <i class="fas fa-star text-warning" style="color: #e59819"></i>
+              Đánh giá từ học viên
+            </h3>
+
+            <div class="review-dashboard-compact">
+              <div class="rating-overview">
+                <div class="big-score-compact">
+                  <span id="bigRating">0.0</span>
+                </div>
+                <div class="stars-compact">
+                  <i class="fas fa-star"></i><i class="fas fa-star"></i
+                  ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                  ><i class="fas fa-star"></i>
+                </div>
+                <p>Xếp hạng khóa học</p>
+              </div>
+
+              <div class="review-bars-compact">
+                <p class="text-muted" style="font-size: 13px">
+                  Đang tính toán...
+                </p>
+              </div>
+            </div>
+
+            <div
+              id="writeReviewBox"
+              class="write-review-box"
+              style="display: none"
+            >
+              <h4>Viết đánh giá của bạn</h4>
+              <div class="rating-input">
+                <span>Chọn số sao:</span>
+                <div class="star-rating">
+                  <input
+                    type="radio"
+                    id="star5"
+                    name="rating"
+                    value="5"
+                    checked
+                  /><label for="star5" title="5 sao"></label>
+                  <input
+                    type="radio"
+                    id="star4"
+                    name="rating"
+                    value="4"
+                  /><label for="star4" title="4 sao"></label>
+                  <input
+                    type="radio"
+                    id="star3"
+                    name="rating"
+                    value="3"
+                  /><label for="star3" title="3 sao"></label>
+                  <input
+                    type="radio"
+                    id="star2"
+                    name="rating"
+                    value="2"
+                  /><label for="star2" title="2 sao"></label>
+                  <input
+                    type="radio"
+                    id="star1"
+                    name="rating"
+                    value="1"
+                  /><label for="star1" title="1 sao"></label>
+                </div>
+              </div>
+              <textarea
+                id="reviewContent"
+                placeholder="Chia sẻ cảm nhận của bạn về khóa học này..."
+              ></textarea>
+              <button onclick="window.submitReview()" class="btn-primary-sm">
+                Gửi đánh giá
+              </button>
+            </div>
+
+            <div id="reviewsContainer" class="review-list"></div>
+          </div>
+        </div>
+
+        <div class="right-col">
+          <div class="sidebar-card">
+            <div class="preview-box" id="videoContainer">
+              <img id="courseThumbnail" src="" alt="Preview" />
+            </div>
+
+            <div class="card-body">
+              <div class="price-box">
+                <h2 id="priceLabel">0 đ</h2>
+                <div class="discount-info">
+                  <span id="oldPriceLabel" class="old-price"></span>
+                  <span id="discountBadge" class="badge-off"></span>
+                </div>
+              </div>
+
+              <div class="cta-box">
+                <button id="buyNowBtn" class="btn-primary-lg">Mua ngay</button>
+              </div>
+
+              <p class="money-back">Đảm bảo hoàn tiền trong 30 ngày</p>
+
+              <div class="includes">
+                <h4>Khóa học này bao gồm:</h4>
+                <ul>
+                  <li>
+                    <i class="fas fa-video"></i>
+                    <span id="sidebarDuration">...</span> video theo yêu cầu
+                  </li>
+                  <li>
+                    <i class="fas fa-file-code"></i> Bài tập coding thực tế
+                  </li>
+                  <li><i class="fas fa-infinity"></i> Truy cập trọn đời</li>
+                  <li>
+                    <i class="fas fa-mobile-alt"></i> Truy cập trên thiết bị di
+                    động
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="../js/config.js"></script>
+    <script src="../js/common.js"></script>
+    <script src="../js/CourseDetail.js"></script>
+  </body>
+</html>

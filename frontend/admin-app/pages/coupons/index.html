@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý Mã giảm giá - Codelin Admin</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    
+    <link rel="stylesheet" href="coupons.css">
+
+    <script src="../../assets/js/config.js"></script>
+    <script src="../../assets/js/main.js"></script>
+    <script>authGuard();</script>
+</head>
+<body>
+
+    <div class="layout-container">
+        <div id="sidebar-placeholder"></div>
+
+        <div class="main-content">
+            <div id="header-placeholder"></div>
+
+            <main class="content-area">
+                <div class="page-container">
+                    
+                    <div class="page-header-flex">
+                        <h2>Quản lý Mã giảm giá</h2>
+                        <button id="openCreateModalBtn" class="btn-add-new">
+                            <i class="fas fa-plus"></i> Tạo Mã mới
+                        </button>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="datatable">
+                            <thead>
+                                <tr>
+                                    <th>Code</th>
+                                    <th>Giảm giá</th>
+                                    <th>Điều kiện</th>
+                                    <th>Thời hạn</th>
+                                    <th>Lượt dùng</th>
+                                    <th>Trạng thái</th>
+                                    <th>#</th>
+                                </tr>
+                            </thead>
+                            <tbody id="coupon-table-body">
+                                <tr><td colspan="7" style="text-align:center; padding: 20px;">Đang tải dữ liệu...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <div id="couponModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Tạo Mã giảm giá</h3>
+                <span class="close-btn">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="couponForm">
+                    
+                    <input type="hidden" id="cp-id">
+                    
+                    <div class="form-group">
+                        <label>Mã Code (VD: SALE50) <span class="req">*</span></label>
+                        <input type="text" id="cp-code" required style="text-transform: uppercase; font-weight: bold;" placeholder="SALE2024">
+                    </div>
+
+                    <div class="row-group">
+                        <div class="form-group half">
+                            <label>Giảm theo %</label>
+                            <input type="number" id="cp-percent" placeholder="VD: 20">
+                        </div>
+                        <div class="form-group half">
+                            <label>Hoặc Giảm tiền mặt (VNĐ)</label>
+                            <input type="number" id="cp-amount" placeholder="VD: 50000">
+                        </div>
+                    </div>
+
+                    <div class="row-group">
+                        <div class="form-group half">
+                            <label>Giảm tối đa (Nếu dùng %)</label>
+                            <input type="number" id="cp-max-disc" placeholder="0 = Không giới hạn">
+                        </div>
+                        <div class="form-group half">
+                            <label>Đơn tối thiểu</label>
+                            <input type="number" id="cp-min-order" value="0">
+                        </div>
+                    </div>
+
+                    <div class="row-group">
+                        <div class="form-group half">
+                            <label>Ngày bắt đầu <span class="req">*</span></label>
+                            <input type="datetime-local" id="cp-start" required>
+                        </div>
+                        <div class="form-group half">
+                            <label>Ngày kết thúc <span class="req">*</span></label>
+                            <input type="datetime-local" id="cp-end" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Tổng lượt dùng tối đa <span class="req">*</span></label>
+                        <input type="number" id="cp-usage" required value="100">
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn-cancel close-btn-action">Hủy</button>
+                        <button type="submit" class="btn-save">Lưu Mã</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="coupons.js"></script>
+</body>
+</html>

@@ -1,0 +1,313 @@
+html,
+body {
+  height: 100vh;
+  overflow: hidden;
+  margin: 0;
+}
+.layout-container {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+}
+.sidebar {
+  width: 260px;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--border-color);
+  flex-shrink: 0;
+  z-index: 20;
+  background-color: var(--bg-sidebar, #f4f7fe);
+}
+.main-content {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background-color: var(--bg-body);
+  overflow: hidden;
+  padding: 0;
+}
+#header-placeholder {
+  flex-shrink: 0;
+  z-index: 10;
+  background-color: var(--bg-body);
+}
+.content-area {
+  flex-grow: 1;
+  overflow-y: auto;
+  padding: 0 30px 30px 30px;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+.content-area::-webkit-scrollbar {
+  width: 8px;
+}
+.content-area::-webkit-scrollbar-track {
+  background: transparent;
+}
+.content-area::-webkit-scrollbar-thumb {
+  background-color: #cbd5e1;
+  border-radius: 20px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+.content-area::-webkit-scrollbar-thumb:hover {
+  background-color: #94a3b8;
+}
+/* ====== CẤU HÌNH GIAO DIỆN SOFT UI ====== */
+:root {
+  --bg-body: #f4f7fe;
+  --bg-card: #ffffff;
+  --text-main: #333333;
+  --text-muted: #64748b;
+  --primary: #2b5ce7; /* Xanh chủ đạo */
+  --success: #22c55e; /* Xanh lá */
+  --border-color: #e2e8f0;
+  --radius: 20px;
+  --shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+}
+
+body {
+  font-family: "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-body);
+  color: var(--text-main);
+  margin: 0;
+}
+
+.layout-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+.main-content {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-body);
+  padding: 0 30px 30px 30px;
+}
+
+.content-area {
+  flex-grow: 1;
+}
+
+/* Container chính (Card trắng) */
+.page-container {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 25px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border-color);
+  min-height: 80vh;
+}
+
+.page-container > h2 {
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+/* ====== TOOLBAR (THANH CÔNG CỤ) ====== */
+.admin-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 20px;
+  padding: 15px 20px;
+  border-radius: 16px;
+  background: #f8f9fa; /* Nền xám sáng */
+  border: 1px solid var(--border-color);
+  box-shadow: none; /* Bỏ bóng đen cũ */
+}
+
+/* Nhóm filter bên trái */
+.filter-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Input / Select */
+.admin-toolbar input,
+.admin-toolbar select {
+  padding: 10px 15px;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  background: #ffffff;
+  color: var(--text-main);
+  font-size: 0.9rem;
+  outline: none;
+  transition: all 0.2s;
+}
+
+.admin-toolbar input::placeholder {
+  color: #aaa;
+}
+
+.admin-toolbar input:focus,
+.admin-toolbar select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(43, 92, 231, 0.1);
+}
+
+/* Nút Lọc (Filter Button) */
+#courseSearchButton {
+  background: var(--primary);
+  border: none;
+  color: white;
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+#courseSearchButton:hover {
+  background: #1a45c0;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(43, 92, 231, 0.3);
+}
+
+/* Nút Thêm Mới (Add Button) */
+.action-buttons {
+  display: flex;
+  align-items: center;
+}
+
+#addCourseBtn.btn-add-new {
+  background: #dcfce7; /* Xanh lá nhạt */
+  color: #166534; /* Chữ xanh lá đậm */
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  padding: 10px 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s;
+}
+
+#addCourseBtn.btn-add-new:hover {
+  background: #22c55e;
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(34, 197, 94, 0.3);
+}
+
+/* ====== BẢNG DỮ LIỆU (TABLE) ====== */
+#course-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-top: 1.5rem;
+  background: transparent; /* Bỏ nền đen */
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* Header */
+#course-table thead tr {
+  background: transparent;
+}
+
+#course-table th {
+  background: #f8f9fa;
+  padding: 15px;
+  text-align: left;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  border-bottom: 2px solid #f1f5f9;
+}
+
+/* Body */
+#course-table tbody tr {
+  background: #ffffff;
+  transition: all 0.2s;
+}
+
+#course-table td {
+  padding: 15px;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 0.95rem;
+  color: var(--text-main);
+}
+
+/* Hover Row */
+#course-table tbody tr:hover {
+  background-color: #f8faff; /* Xanh rất nhạt */
+  transform: none; /* Bỏ hiệu ứng nổi cũ cho đỡ rối */
+  box-shadow: none;
+}
+
+/* Style cho cột Trạng thái (cột thứ 5) */
+#course-table tbody td:nth-child(5) {
+  font-weight: 600;
+  /* Màu sẽ được xử lý bởi JS (badge) hoặc giữ mặc định */
+  font-size: 0.85rem;
+}
+
+/* ====== PHÂN TRANG ====== */
+.pagination {
+  margin-top: 30px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.pagination button {
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background: white;
+  color: var(--text-main);
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.2s;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.pagination button:hover:not(:disabled) {
+  border-color: var(--primary);
+  color: var(--primary);
+  transform: translateY(-2px);
+}
+
+.pagination button:disabled {
+  background: #f1f5f9;
+  color: #cbd5e1;
+  cursor: default;
+  box-shadow: none;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .admin-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .filter-controls {
+    justify-content: space-between;
+  }
+  .filter-controls input {
+    flex-grow: 1;
+  }
+  .action-buttons {
+    margin-top: 10px;
+    justify-content: flex-end;
+  }
+}

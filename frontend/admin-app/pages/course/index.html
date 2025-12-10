@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý Khóa học - Codelin Admin</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="course.css"> 
+
+    <script src="../../assets/js/config.js"></script>
+    <script src="../../assets/js/main.js"></script>
+    <script>
+        authGuard(); 
+    </script>
+</head>
+<body>
+    <div class="layout-container">
+        <div id="sidebar-placeholder"></div>
+
+        <div class="main-content">
+            <div id="header-placeholder"></div>
+
+            <main class="content-area">
+                <div class="page-container">
+                    <h2>Quản lý Khóa học</h2>
+                    
+                    <div class="admin-toolbar">
+                        <div class="filter-controls">
+                            <input type="text" id="courseSearchInput" placeholder="Tìm theo tên khóa học...">
+                            <select id="courseStatusFilter">
+                                <option value="">Lọc theo Trạng thái</option>
+                                <option value="draft">Bản nháp (Draft)</option>
+                                <option value="published">Đã xuất bản (Published)</option>
+                                <option value="archived">Đã lưu trữ (Archived)</option>
+                            </select>
+                            <button id="courseSearchButton">Lọc / Tìm</button>
+                        </div>
+                        <div class="action-buttons">
+                            <button id="addCourseBtn" class="btn-add-new">
+                                <i class="fas fa-plus"></i> Thêm khóa học
+                            </button>
+                        </div>
+                    </div>
+
+                    <table id="course-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 50px;">ID</th>
+                                <th>Tên khóa học</th>
+                                <th>Slug (Đường dẫn)</th>
+                                <th>Giá</th>
+                                <th>Trạng thái</th>
+                                <th style="width: 120px;">Hành động</th>
+                            </tr>
+                        </thead>
+                        <tbody id="course-table-body">
+                            <tr>
+                                <td colspan="6" style="text-align:center; padding:1rem 0;">
+                                  Đang tải dữ liệu...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="pagination">
+                        <button id="coursePrevPageBtn" disabled>Trước</button>
+                        <span id="coursePageInfo">Trang 1 / 1</span>
+                        <button id="courseNextPageBtn" disabled>Sau</button>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="course.js"></script> 
+</body>
+</html>

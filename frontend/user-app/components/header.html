@@ -1,0 +1,72 @@
+<div class="header-inner">
+    <div class="header-left">
+        <a href="TrangChu.html" class="logo">
+            <h4 class="logo-text">CodeLin</h4>
+        </a>
+    </div>
+
+    <div class="header-center">
+        <div class="search-wrapper">
+            <div class="search-icon"><i class="fas fa-search"></i></div>
+            <input type="text" id="globalSearchInput" placeholder="Tìm kiếm khóa học, bài viết, video, ...">
+        </div>
+    </div>
+
+    <div class="header-right">
+        
+        <div id="header-guest" class="auth-actions" style="display: none;">
+            <button class="btn-register" onclick="window.location.href='login.html'">Đăng ký</button>
+            <button class="btn-login" onclick="window.location.href='login.html'">Đăng nhập</button>
+        </div>
+
+        <div id="header-user" class="user-actions" style="display: none;">
+            <a href="MyCourses.html" class="my-courses-btn">Khóa học của tôi</a>
+            
+            <div class="notify-wrapper notification-dropdown" id="notificationDropdown">
+                
+                <button class="action-icon" id="headerNotifyBtn" onclick="toggleNotificationDropdown(event)">
+                    <i class="fas fa-bell"></i>
+                    <span class="notify-badge badge-count" id="notiBadge" style="display: none;">0</span>
+                </button>
+                
+                <div class="dropdown-menu notify-menu noti-content" id="notiContent">
+                    <div class="dropdown-header noti-header">
+                        <span>Thông báo</span>
+                        <span class="mark-read-btn" onclick="markAllAsRead(event)" title="Đánh dấu tất cả là đã đọc">
+                            <i class="fas fa-check-double"></i> Đã đọc
+                        </span>
+                    </div>
+                    
+                    <ul class="dropdown-list notify-list noti-list" id="notiList">
+                        <div class="noti-empty">Đang tải...</div>
+                    </ul>
+                    
+                    <a href="#" class="dropdown-footer noti-footer">Xem tất cả thông báo</a>
+                </div>
+            </div>
+            
+            <div class="user-avatar-wrapper" id="userMenuToggle">
+                <img id="headerAvatar" src="https://ui-avatars.com/api/?name=User&background=random" alt="Avatar">
+                
+                <div class="dropdown-menu" id="userDropdown">
+                    <div class="dropdown-user-info">
+                        <img id="dropdownAvatar" src="https://ui-avatars.com/api/?name=User" alt="Avatar">
+                        <div>
+                            <div class="user-name" id="dropdownName">User Name</div>
+                            <div class="user-email" id="dropdownEmail">@username</div>
+                        </div>
+                    </div>
+                    <hr>
+                    <ul class="dropdown-list">
+                        <li><a href="Profile.html">Trang cá nhân</a></li>
+                        <li><a href="MyCourses.html">Khóa học của tôi</a></li>
+                        <li><a href="Settings.html">Cài đặt</a></li>
+                        <hr>
+                        <li class="logout-item" id="headerLogoutBtn">Đăng xuất</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
